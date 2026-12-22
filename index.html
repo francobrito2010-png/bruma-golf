@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Bruma · tu vuelta de golf, hoyo a hoyo</title>
+<meta name="description" content="Mira qué hoyos te faltan, qué palo jugar en cada golpe y qué hacer cuando la bola acaba donde no debe.">
+<meta name="theme-color" content="#3f5d50"><meta property="og:title" content="Bruma · tu vuelta de golf"><meta property="og:description" content="Los hoyos que te faltan, el palo que toca y las reglas en cristiano."><meta property="og:image" content="img/amanecer.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2316352a'/%3E%3Cpath d='M13 25V7l10 4.500-10 4.500' fill='%23ff5a2e' stroke='%23fff' stroke-width='1.800' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/maqueta.webp">
+<link rel="stylesheet" href="dinamico.css"><link rel="stylesheet" href="bruma.css"></head>
+<body class="dp">
+<a class="salta" href="#vuelta">Ir a mi vuelta</a>
+<header class="cab"><a class="marca" href="#inicio">Bruma</a>
+  <nav aria-label="Secciones"><a href="#vuelta">Mi vuelta</a><a href="#caddie">Caddie</a><a href="#bolsa">Palos</a><a href="#ayuda">Reglas</a><a href="#saber">Aprender</a></nav></header>
+<main>
+<section class="dp-escena" id="inicio" data-dp-escena>
+  <div class="dp-palabra">Bruma</div>
+  <div class="dp-objeto"><img src="img/maqueta.webp" width="1500" height="1000" alt="Maqueta de un hoyo de golf con salida, calle, búnkeres, lago y green" fetchpriority="high">
+    <button class="dp-punto dp-punto--izq" style="--x:85%;--y:20%" aria-expanded="false" aria-label="Green"><span class="dp-cristal"><b>Green</b>Aquí se juega con el putter, rodando la bola</span></button>
+    <button class="dp-punto dp-punto--izq" style="--x:76%;--y:43%" aria-expanded="false" aria-label="Búnker"><span class="dp-cristal"><b>Búnker</b>Arena. No la toques antes de pegar</span></button>
+    <button class="dp-punto" style="--x:40%;--y:49%" aria-expanded="false" aria-label="Agua"><span class="dp-cristal"><b>Agua</b>Si cae dentro, un golpe más y sigues desde fuera</span></button>
+    <button class="dp-punto" style="--x:14%;--y:76%" aria-expanded="false" aria-label="Salida"><span class="dp-cristal"><b>Salida</b>El único sitio donde el driver tiene ventaja</span></button>
+  </div>
+  <div class="niebla" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="dp-pie"><h1 class="dp-titulo" data-dp-entra>Tu vuelta, hoyo a hoyo</h1>
+    <div class="pie2" data-dp-entra style="--n:2"><p><span id="hero-faltan">Te faltan 12 hoyos.</span> Te digo qué palo jugar en cada golpe.</p><a class="dp-boton" href="#caddie"><span id="hero-cta">Seguir en el hoyo 7</span><i><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></i></a></div></div>
+</section>
+
+<section class="dp-seccion oscura" id="vuelta"><div class="dp-ancho">
+  <div class="vuelta__cab"><h2 class="dp-titulo" data-dp-entra>Te faltan <span id="v-faltan">12</span></h2>
+    <dl class="datos" data-dp-entra style="--n:1"><div><dt>Llevas</dt><dd id="v-golpes"></dd></div><div><dt>Respecto al par</dt><dd id="v-par"></dd></div><div><dt>Por recorrer</dt><dd id="v-metros"></dd></div><div><dt>A ritmo de 4 horas</dt><dd id="v-tiempo"></dd></div></dl></div>
+  <div class="mapa" id="mapa" tabindex="0" role="region" aria-label="Mapa del campo con los 18 hoyos"><div class="mapa__in"><img src="img/campo.webp" width="1770" height="1470" alt="Vista aérea del campo" loading="lazy"><svg id="mapa-svg" aria-hidden="true"></svg><div id="pines"></div></div></div>
+  <div class="vuelta__pie"><p id="ejemplo">Esta es una vuelta de ejemplo con seis hoyos jugados.</p><button class="dp-pildora" id="cero">Empezar mi vuelta de cero</button></div>
+  <div class="tarjeta" id="tarjeta" tabindex="0" role="region" aria-label="Tarjeta de golpes"></div>
+</div></section>
+
+<section class="dp-seccion oscura caddie" id="caddie"><div class="dp-ancho caddie__g">
+  <div class="plano" id="plano"><img id="plano-img" alt="" width="900" height="1400"><svg id="plano-svg" role="img" aria-label="Plan de golpes sobre el hoyo"></svg>
+    <button id="bola" class="bola" aria-label="Tu bola. Arrástrala o muévela con las flechas"></button><p class="plano__nota dp-cristal">Arrastra la bola a donde esté</p></div>
+  <div class="panel">
+    <div class="hoyo"><button class="flecha" id="ant" aria-label="Hoyo anterior"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+      <div><h2 class="dp-titulo" id="h-n"></h2><p id="h-d"></p></div><button class="flecha" id="sig" aria-label="Hoyo siguiente"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
+    <article class="consejo" aria-live="polite"><div><p id="c-donde"></p><h3 id="c-palo"></h3><p class="dp-num" id="c-m"></p></div><img id="c-foto" alt="" width="300" height="420"><p id="c-porque"></p><div class="riesgo" id="c-riesgo"></div><p class="leyenda" id="c-ley" aria-hidden="true"></p></article>
+    <ol class="planlista" id="c-plan"></ol>
+    <div class="botones"><button class="dp-boton" id="pega"><span>Dar este golpe</span><i><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></i></button><button class="dp-pildora" id="reini">Volver a la salida</button></div>
+    <div class="apunta"><p id="a-txt">¿Cuántos golpes has hecho?</p><div class="cuenta"><button id="menos" aria-label="Un golpe menos">−</button><output id="a-n">4</output><button id="mas" aria-label="Un golpe más">+</button></div><button class="dp-pildora llena" id="guarda">Guardar hoyo</button></div>
+  </div></div>
+  <div class="dp-ancho ajustes">
+    <div class="ajuste"><label for="h7">¿Cuánto vuela tu hierro 7?</label><output id="h7-v"></output><input type="range" id="h7" min="70" max="175" step="1"><div class="atajos" id="atajos"><button data-v="100">Empiezo</button><button data-v="133">Hándicap 20</button><button data-v="147">Hándicap 10</button></div></div>
+    <div class="ajuste"><label for="vel">Viento</label><output id="vel-v"></output><input type="range" id="vel" min="0" max="45" step="1"><div class="atajos" id="rosa" role="group" aria-label="De dónde viene el viento"></div></div>
+    <div class="ajuste"><label for="hcp">Tu hándicap de juego</label><output id="hcp-v"></output><input type="range" id="hcp" min="0" max="54" step="1"><p>Los golpes de regalo se reparten empezando por los hoyos más difíciles. Con ellos sale tu par en cada hoyo.</p></div>
+  </div></section>
+
+<section class="dp-seccion dp-seccion--papel" id="bolsa"><div class="dp-ancho">
+  <div class="bolsa__cab"><h2 class="dp-titulo" data-dp-entra>Qué llevar en la bolsa</h2><p data-dp-entra style="--n:1">Puedes llevar 14 palos como máximo. Para empezar te sobran siete: driver, híbrido, hierros 6, 7 y 9, sand wedge y putter.</p></div>
+  <div class="palos" id="palos" role="group" aria-label="Elige un palo"></div>
+  <div class="palo" aria-live="polite"><h3 class="dp-titulo" id="p-n"></h3><p id="p-t"></p><p class="dp-num" id="p-m"></p></div>
+  <p class="dp-nota" id="p-nota"></p>
+</div></section>
+
+<section class="dp-seccion ayuda" id="ayuda"><div class="dp-ancho">
+  <h2 class="dp-titulo" data-dp-entra>¿Dónde ha acabado la bola?</h2>
+  <div class="casos" id="casos" role="group" aria-label="Situaciones"></div>
+  <article class="caso dp-cristal" aria-live="polite"><p class="dp-num" id="k-n"></p><div><h3 class="dp-sub" id="k-t"></h3><ol id="k-l"></ol><p class="dp-nota" id="k-r"></p></div></article>
+</div></section>
+
+<section class="dp-seccion dp-seccion--papel" id="saber"><div class="dp-ancho">
+  <h2 class="dp-titulo" data-dp-entra>Lo que nadie te cuenta el primer día</h2>
+  <div class="dp-mosaico">
+    <article class="dp-tarjeta dp-tarjeta--luz nombres" data-dp-abre style="--c:7"><h3 class="dp-sub">En un par 4, hacer <output id="n-g">4</output> golpes se llama</h3><p class="dp-num" id="n-n">Par</p><input type="range" id="n-r" min="2" max="7" value="4" aria-label="Golpes en un par 4"></article>
+    <article class="dp-tarjeta dp-tarjeta--acento" data-dp-abre style="--c:5;--n:1"><h3 class="dp-sub">Tiempo recomendado para dar tu golpe, desde que te toca</h3><p class="dp-num">40<small>segundos</small></p></article>
+    <article class="dp-tarjeta dp-tarjeta--blanca" data-dp-abre style="--c:5;--n:1"><h3 class="dp-sub">Si tu bola va hacia alguien, grita</h3><p class="dp-num">¡Fore!</p></article>
+    <article class="dp-tarjeta dp-tarjeta--blanca cuidar" data-dp-abre style="--c:7;--n:2"><h3 class="dp-sub">Deja el campo como te gustaría encontrarlo</h3><ul><li><b>En la calle</b>Recoloca el trozo de hierba que levantes.</li><li><b>En el búnker</b>Sal por la parte baja y pasa el rastrillo.</li><li><b>En el green</b>Arregla la marca de tu bola y no pises la línea de putt de nadie.</li><li><b>Si vais lentos</b>Deja pasar al grupo de atrás.</li></ul></article>
+  </div>
+  <dl class="glosario" id="glosario"></dl>
+</div></section>
+
+<section class="dp-seccion final"><div class="dp-ancho"><h2 class="dp-titulo" data-dp-entra>El siguiente golpe es el único que importa</h2><a class="dp-boton" href="#caddie"><span id="fin-cta">Seguir en el hoyo 7</span><i><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></i></a></div></section>
+</main>
+<footer class="fin"><div class="dp-ancho"><p>Bruma es un campo inventado. Las fotos están generadas con IA y las vistas aéreas, dibujadas a escala. Los consejos y porcentajes son estimaciones: manda el reglamento y las reglas locales de cada club. Tu tarjeta se guarda solo en tu dispositivo y Bruma no usa cookies. La letra se carga desde Google Fonts, que recibe tu dirección IP.</p>
+<p>Fuentes: <a href="https://www.randa.org/rog/the-rules-of-golf/rule-17" rel="noopener">Reglas de Golf de la R&amp;A</a>, <a href="https://www.golfmonthly.com/features/average-amateur-golfer-distance-7-iron-2026" rel="noopener">distancias de Shot Scope en Golf Monthly</a>, <a href="https://golfmonthly.com/tips/golf-swing/how-to-calculate-distance-in-the-wind-108215" rel="noopener">efecto del viento</a> y <a href="https://www.usga.org/content/dam/usga/pdf/Handicap/whs-quick-reference-placemat.pdf" rel="noopener">Sistema Mundial de Hándicap</a>.</p></div></footer>
+<noscript><p class="sinjs">El mapa y el caddie necesitan JavaScript.</p></noscript>
+<script src="marco.js"></script><script src="campo.js"></script><script src="caddie.js"></script><script src="bruma.js"></script><script src="dinamico.js"></script>
+</body></html>
