@@ -35,7 +35,7 @@
   $$('[data-dp-escena]').forEach(el => {
     $$('.dp-palabra', el).forEach(p => {
       const t = p.textContent.trim(); p.setAttribute('aria-hidden', 'true');
-      p.innerHTML = [...t].map((l, i) => `<span style="--i:${i}">${l}</span>`).join('');
+      p.replaceChildren(...[...t].map((l, i) => { const s = document.createElement('span'); s.style.setProperty('--i', i); s.textContent = l; return s; }));
     });
     const puntos = $$('.dp-punto', el);
     puntos.forEach(p => p.addEventListener('click', () => {
